@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JourKnows PH Workshop Certification Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+@font-face{font-family:Montserrat;font-weight:300;src:url(assets/fonts/montserrat-latin-300-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Montserrat;font-weight:400;src:url(assets/fonts/montserrat-latin-400-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Montserrat;font-weight:700;src:url(assets/fonts/montserrat-latin-700-normal.woff2) format('woff2');font-display:block}
+@font-face{font-family:Montserrat;font-weight:800;src:url(assets/fonts/montserrat-latin-800-normal.woff2) format('woff2');font-display:block}
+:root{--blue:#0b1a8c;--ink:#141a4a;--sky:#eef1fb;--orange:#f57c2b;--line:#d5dbf2;--ok:#157a4b;--bad:#b3261e;--a:var(--blue)}
+body[data-w=draw]{--a:#d9611a}
+*{box-sizing:border-box}
+body{margin:0;font:400 16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.d{font-family:'Bricolage Grotesque',Figtree,sans-serif;font-weight:800;line-height:1.05;margin:0}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{padding:18px 0}header.top img{height:40px}
+.hero{background:var(--sky);border-radius:0 0 40px 40px;padding:36px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+h1{font-size:clamp(38px,6vw,68px);color:var(--blue);letter-spacing:-.02em}
+.hero p{max-width:46ch;font-size:18px;margin:18px 0 26px}
+label,.lab{display:block;font-weight:600;margin-bottom:6px}
+select,input[type=text],input[type=email],textarea{width:100%;font:inherit;color:var(--ink);padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230b1a8c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:42px;font-weight:600}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn{font:600 16px Figtree;border:0;border-radius:999px;padding:14px 28px;background:var(--a);color:#fff;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,26,140,.25)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.ghost{background:#fff;color:var(--a);border:1.5px solid var(--a)}
+.pick{display:flex;gap:12px;align-items:end;flex-wrap:wrap;max-width:520px}.pick>div{flex:1 1 260px}
+.mas{position:relative;height:420px}
+.mas img{position:absolute;bottom:0;transition:transform .35s,opacity .35s,filter .35s;animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+.mas .p{left:0;height:380px}.mas .c{right:0;height:300px;animation-delay:.15s}
+body[data-w=write] .c,body[data-w=draw] .p{opacity:.45;filter:saturate(.4);transform:scale(.88)}
+@keyframes pop{from{transform:translateY(40px) scale(.9);opacity:0}}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:32px;margin:-30px auto 60px;position:relative;box-shadow:0 20px 50px rgba(11,26,140,.08);max-width:780px}
+.card h2{font-size:32px;color:var(--a)}.card .sub{margin:6px 0 24px;color:#4c5388}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:600;padding:0;margin-bottom:8px}
+.rate{display:flex;gap:8px;align-items:center}.rate span{font-size:13px;color:#6a70a0;min-width:52px}.rate span:last-child{text-align:right}
+.rate label{margin:0;flex:1}.rate input{position:absolute;opacity:0}
+.rate i{display:block;text-align:center;padding:11px 0;border:1.5px solid var(--line);border-radius:12px;font-style:normal;font-weight:600;cursor:pointer;transition:background .15s,color .15s}
+.rate input:checked+i{background:var(--a);color:#fff;border-color:var(--a)}
+.rate input:focus-visible+i{outline:3px solid var(--orange)}
+textarea{min-height:84px;resize:vertical}.f{margin-bottom:16px}
+.err{color:var(--bad);font-weight:600;margin:12px 0;min-height:1.4em}
+.done{text-align:center;padding:20px 0}.done .d{font-size:36px;margin-bottom:10px}
+.done .good{color:var(--ok)}.done .warn{color:var(--bad)}
+footer{text-align:center;padding:0 0 40px;font-size:14px;color:#6a70a0}footer a{color:inherit}
+#adm{display:none;padding:30px 0 60px}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--sky)}
+.tag{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#eee}.tag.Sent{background:#d9f3e6;color:var(--ok)}.tag.Failed{background:#fde3e1;color:var(--bad)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.stats b{display:block;font:800 28px 'Bricolage Grotesque'}.stats div{background:var(--sky);padding:12px 18px;border-radius:14px}
+.scroll{overflow-x:auto}.det td{background:#fafbff;white-space:pre-wrap}
+/* certificate (rendered offscreen at 1123x794) */
+#cert{--b:#0b1a8c;--w:#0b1a8c;position:fixed;left:-9999px;top:0;width:1123px;height:794px;background:#fff;overflow:hidden;font-family:Montserrat,sans-serif;color:var(--b)}
+#cert>*{position:absolute;margin:0}
+#cert .mp{left:40px;top:76px;height:610px}#cert .mc{right:-10px;bottom:-20px;height:600px}
+#cert .bx{left:38px;top:55px;width:1030px;height:641px;border:3px solid var(--b);border-radius:26px}
+#cert .cl{right:83px;top:80px;width:255px}
+#cert .k1{left:84px;top:116px;font-weight:400;font-size:34px;letter-spacing:.36em;line-height:1}
+#cert .k2{left:82px;top:158px;font-weight:800;font-size:78px;letter-spacing:.015em;line-height:1;white-space:nowrap}
+#cert .k3{left:84px;top:262px;font-size:25px;letter-spacing:.16em;line-height:1}
+#cert .k4{left:84px;top:306px;font-size:48px;font-weight:700;line-height:1.2;white-space:nowrap;padding-bottom:4px;border-bottom:3px solid var(--b)}
+#cert .k5{left:84px;top:396px;width:900px;font-size:22px;line-height:1.5;color:#1b2150}
+#cert .k5 b{color:var(--b)}#cert .k5 b.w{color:var(--w)}#cert .k5 div+div{margin-top:12px}
+#cert .sg{left:402px;top:540px;width:320px;text-align:center;line-height:1.3}
+#cert .sg img{height:86px;display:block;margin:0 auto -2px}#cert .sg b{display:block;font-size:15px;font-weight:800;letter-spacing:.02em}#cert .sg span{font-size:14px}
+#cert .fe{left:64px;top:716px;height:54px}
+#cert .f1{left:130px;top:719px;font-size:23px;line-height:1;white-space:nowrap}
+#cert .f2{left:130px;top:747px;font-size:28px;font-weight:800;line-height:1;white-space:nowrap}
+#cert .ct{right:56px;top:722px;text-align:right;font-size:13px;line-height:1.6}
+#cert .ct img{position:static;width:14px;height:14px;vertical-align:-3px;margin-left:7px}
+</style>
+</head>
+<body data-w="write">
+<main id="app">
+<header class="top wrap"><img src="assets/logo.png" alt="JourKnows Philippines"></header>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Rate your workshop. Get your certificate.</h1>
+    <p>Tell us how it went in two minutes. Your personalized PDF certificate lands in your inbox right after.</p>
+    <div class="pick"><div><label for="ws">Which workshop did you attend?</label><select id="ws"></select></div>
+    <button class="btn" type="button" id="go">Start evaluation</button></div>
+  </div>
+  <div class="mas" aria-hidden="true"><img class="p" src="assets/mascot-pen.png" alt=""><img class="c" src="assets/mascot-cam.png" alt=""></div>
+</div></section>
+<section class="wrap"><form class="card" id="form" novalidate>
+  <div id="fbody">
+  <h2 id="ft"></h2><p class="sub">Rate each item from 1 (Poor) to 5 (Excellent).</p>
+  <div class="row"><div><label for="nm">Full name (as shown on certificate)</label><input id="nm" type="text" autocomplete="name" maxlength="80" required></div>
+  <div><label for="em">Email address</label><input id="em" type="email" autocomplete="email" required></div></div>
+  <div id="qs"></div>
+  <div class="f"><label for="l1">What did you like most about the workshop? (optional)</label><textarea id="l1" maxlength="1500"></textarea></div>
+  <div class="f"><label for="l2">What should we improve next time? (optional)</label><textarea id="l2" maxlength="1500"></textarea></div>
+  <div class="f"><label for="l3">Anything else you want to tell us? (optional)</label><textarea id="l3" maxlength="1500"></textarea></div>
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn" id="sub" type="submit">Submit and send my certificate</button>
+  </div>
+  <div class="done" id="done" hidden></div>
+</form></section>
+<footer>JourKnows Philippines · Journalism for All · <a href="#admin">Admin</a></footer>
+</main>
+
+<section id="adm" class="wrap">
+  <h2 class="d" style="font-size:36px;color:var(--blue)">Submissions</h2>
+  <div class="pick" style="margin:16px 0"><div><label for="ak">Admin key</label><input id="ak" type="text" autocomplete="off"></div><button class="btn" id="load" type="button">Load</button><a href="#" class="btn ghost" style="text-decoration:none">Back</a></div>
+  <div class="err" id="aerr"></div>
+  <div class="pick" style="margin-bottom:8px"><div><label for="fw">Filter by workshop</label><select id="fw"><option value="">All workshops</option></select></div></div>
+  <div class="stats" id="st"></div><div class="scroll"><table><thead><tr><th>Submitted</th><th>Name</th><th>Email</th><th>Workshop</th><th>Avg</th><th>Certificate</th><th>Email</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<div id="cert" aria-hidden="true">
+  <img class="mp" id="mp" src="assets/mascot-pen.png" alt=""><img class="mc" id="mc" src="assets/mascot-cam.png" alt="">
+  <div class="bx"></div>
+  <img class="cl" src="assets/logo.png" alt="">
+  <div class="k1">CERTIFICATE OF</div><div class="k2">PARTICIPATION</div>
+  <div class="k3">This certificate is presented to</div>
+  <div class="k4" id="cn"></div>
+  <div class="k5" id="cb"></div>
+  <div class="sg"><img src="assets/signature.png" alt=""><b>PAOLO EMMANUEL DC. BLANCO</b><span>Editor-in-Chief</span></div>
+  <img class="fe" src="assets/emblem.png" alt=""><div class="f1">Journalism</div><div class="f2">FOR ALL</div>
+  <div class="ct"><div>jourknowsph@gmail.com<img src="assets/ic-mail.png" alt=""></div><div>JourKnows<img src="assets/ic-fb.png" alt=""></div><div>@jour.knows<img src="assets/ic-ig.png" alt=""></div></div>
+</div>
+
+<script>
+const CFG={API:'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE'};
+/* Fill in date, venue and speaker per workshop; blank values are left off the certificate. */
+const WS={
+ write:{title:'Write it Right: Editorial Writing Workshop',date:'',venue:'',speaker:'',
+  q:['Overall quality of the workshop','How knowledgeable and effective the resource speaker was','How useful the writing techniques were (structure, argument, voice)','How engaging and interactive the sessions were','Organization and overall experience','How likely you are to recommend JourKnows PH workshops']},
+ draw:{title:'Draw it Right: Editorial Cartooning Workshop',date:'',venue:'',speaker:'',
+  q:['Overall quality of the workshop','How knowledgeable and effective the resource speaker was','How useful the cartooning techniques were (metaphor, composition, caricature)','How engaging and interactive the sessions were','Organization and overall experience','How likely you are to recommend JourKnows PH workshops']}
+};
+const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let cur='write',lastPdf=null,lastName='';
+$('#ws').innerHTML=Object.entries(WS).map(([k,v])=>`<option value="${k}">${esc(v.title)}</option>`).join('');
+$('#fw').innerHTML+=Object.values(WS).map(v=>`<option>${esc(v.title)}</option>`).join('');
+function setW(k){cur=k;document.body.dataset.w=k;$('#ws').value=k;$('#ft').textContent=WS[k].title;
+ $('#qs').innerHTML=WS[k].q.map((q,i)=>`<fieldset><legend>${esc(q)}</legend><div class="rate"><span>Poor</span>${[1,2,3,4,5].map(n=>`<label><input type="radio" name="q${i}" value="${n}"><i>${n}</i></label>`).join('')}<span>Excellent</span></div></fieldset>`).join('')}
+$('#ws').onchange=e=>setW(e.target.value);setW('write');
+$('#go').onclick=()=>$('#form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+
+async function makePdf(name){
+ const d=cur==='draw',w=WS[cur],c=$('#cert');
+ c.style.setProperty('--w',d?'#d9611a':'#0b1a8c');
+ $('#mp').style.opacity=d?.06:.11;$('#mc').style.opacity=d?.11:.06;
+ $('#cn').textContent=name;$('#cn').style.fontSize=name.length>34?'34px':name.length>26?'40px':'48px';
+ const when=new Date().toLocaleDateString('en-US',{timeZone:'Asia/Manila',month:'long',day:'numeric',year:'numeric'});
+ const det=(w.date?' on <b>'+esc(w.date)+'</b>':'')+(w.venue?' at '+esc(w.venue):'')+(w.speaker?', with resource speaker '+esc(w.speaker):'');
+ $('#cb').innerHTML='<div>for their active participation in the <b class="w">'+esc(w.title)+'</b>, organized by JourKnows Philippines'+det+'.</div><div>Issued this <b>'+when+'</b>.</div>';
+ await Promise.all([300,400,700,800].map(n=>document.fonts.load(n+' 24px Montserrat')));
+ await document.fonts.ready;
+ await Promise.all([...c.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+ const cv=await html2canvas(c,{scale:2,backgroundColor:'#fff',useCORS:true});
+ const pdf=new jspdf.jsPDF({orientation:'landscape',unit:'px',format:[1123,794],compress:true});
+ pdf.addImage(cv.toDataURL('image/jpeg',.93),'JPEG',0,0,1123,794);
+ return pdf.output('datauristring').split(',')[1];
+}
+function dl(){const a=document.createElement('a');a.href='data:application/pdf;base64,'+lastPdf;a.download='JourKnows-Certificate-'+lastName.replace(/\W+/g,'-')+'.pdf';a.click()}
+function show(cls,h,msg,extra=''){$('#fbody').hidden=true;const d=$('#done');d.hidden=false;
+ d.innerHTML=`<div class="d ${cls}">${h}</div><p>${msg}</p>${extra}`;d.scrollIntoView({block:'center'});
+ const b=$('#dl');if(b)b.onclick=dl;const r=$('#again');if(r)r.onclick=()=>{d.hidden=true;$('#fbody').hidden=false}}
+$('#form').onsubmit=async e=>{
+ e.preventDefault();const err=$('#err');err.textContent='';
+ const name=$('#nm').value.trim().replace(/\s+/g,' '),email=$('#em').value.trim();
+ const ratings=WS[cur].q.map((_,i)=>+(document.querySelector(`input[name=q${i}]:checked`)||{}).value);
+ if(name.length<2)return err.textContent='Enter your full name as it should appear on the certificate.';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err.textContent='Enter a valid email address.';
+ if(ratings.some(n=>!n))return err.textContent='Rate every item from 1 to 5 before submitting.';
+ if(CFG.API.startsWith('PASTE'))return err.textContent='Backend not connected yet. Add your Apps Script web app URL to CFG.API.';
+ const b=$('#sub');b.disabled=true;
+ try{
+  b.textContent='Creating your certificate…';lastPdf=await makePdf(name);lastName=name;
+  b.textContent='Sending to your email…';
+  const r=await fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({workshop:cur,name,email,ratings,liked:$('#l1').value,improve:$('#l2').value,comments:$('#l3').value,pdf:lastPdf})});
+  const j=await r.json();
+  if(j.duplicate)show('warn','Already submitted','This email has already received a certificate for this workshop. Check your inbox and spam folder.');
+  else if(j.ok&&j.emailed)show('good','Certificate sent','Thank you, '+esc(name.split(' ')[0])+'. Your evaluation is in, and your certificate is on its way to <b>'+esc(email)+'</b>.','<button class="btn ghost" id="dl">Download a copy</button>');
+  else if(j.ok)show('warn','Evaluation received','We saved your answers, but the email did not go through. Download your certificate below, or submit again to retry the email.','<button class="btn" id="dl">Download certificate</button> <button class="btn ghost" id="again">Back to form</button>');
+  else err.textContent=j.error||'Something went wrong. Please try again.';
+ }catch(x){err.textContent='We could not reach the server. Check your connection and try again.'}
+ b.disabled=false;b.textContent='Submit and send my certificate';
+};
+
+/* admin */
+let rows=[];
+function route(){const a=location.hash==='#admin';$('#adm').style.display=a?'block':'none';$('#app').style.display=a?'none':'block'}
+addEventListener('hashchange',route);route();
+$('#load').onclick=async()=>{const e=$('#aerr');e.textContent='';
+ try{const r=await(await fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'list',key:$('#ak').value.trim()})})).json();
+ if(!r.ok)return e.textContent=r.error;rows=r.rows;draw()}catch(x){e.textContent='Could not load submissions.'}};
+$('#fw').onchange=()=>draw();
+function draw(){const f=$('#fw').value,v=rows.filter(r=>!f||r.Workshop===f);
+ const sent=v.filter(r=>r['Email Status']==='Sent').length,fail=v.filter(r=>r['Email Status']==='Failed').length;
+ $('#st').innerHTML=`<div><b>${v.length}</b>Submissions</div><div><b>${sent}</b>Certificates received</div><div><b>${fail}</b>Failed</div>`;
+ $('#tb').innerHTML=v.map((r,i)=>{const a=['Overall','Speaker','Topics','Engagement','Organization','Recommend'].map(k=>+r[k]);const avg=(a.reduce((x,y)=>x+y,0)/6).toFixed(1);
+  return `<tr data-i="${i}" style="cursor:pointer"><td>${esc(new Date(r['Submitted At']).toLocaleString())}</td><td>${esc(r.Name)}</td><td>${esc(r.Email)}</td><td>${esc(r.Workshop)}</td><td>${avg}</td><td>${esc(r.Certificate)}</td><td><span class="tag ${esc(r['Email Status'])}">${esc(r['Email Status'])}</span></td></tr>
+  <tr class="det" hidden><td colspan="7">Ratings (overall, speaker, topics, engagement, organization, recommend): ${a.join(', ')}\nLiked most: ${esc(r['Liked Most'])||'-'}\nImprove: ${esc(r.Improvements)||'-'}\nComments: ${esc(r.Comments)||'-'}${r.Error?'\nError: '+esc(r.Error):''}</td></tr>`}).join('')||'<tr><td colspan="7">No submissions yet.</td></tr>';
+ $('#tb').querySelectorAll('tr[data-i]').forEach(t=>t.onclick=()=>{const n=t.nextElementSibling;n.hidden=!n.hidden})}
+</script>
+</body>
+</html>
